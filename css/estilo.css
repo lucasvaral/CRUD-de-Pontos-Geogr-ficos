@@ -189,7 +189,29 @@ td a.botao {
 .escondido {
   display: none;
 }
+/* tela de detalhe */
+.dados {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 8px 16px;
+  margin: 16px 0 24px;
+}
 
+.dados dt {
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.dados dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+#detalhe .acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 /*celular*/
 @media (max-width: 600px) {
   header,
