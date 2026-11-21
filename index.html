@@ -8,6 +8,7 @@
 </head>
 <body>
   <header>
+    <a class="marca" href="index.html">GeoPoint</a>
     <nav>
       <a href="index.html">Pontos</a>
       <a href="formulario.html">Novo ponto</a>
@@ -22,18 +23,20 @@
 
     <p id="mensagem" class="escondido"></p>
 
-    <table id="tabela" class="escondido">
-      <thead>
-        <tr>
-          <th>Nome</th>
-          <th>Descrição</th>
-          <th>Latitude</th>
-          <th>Longitude</th>
-          <th>Ações</th>
-        </tr>
-      </thead>
-      <tbody id="corpo-tabela"></tbody>
-    </table>
+    <div class="tabela-container">
+      <table id="tabela" class="escondido">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Descrição</th>
+            <th>Latitude</th>
+            <th>Longitude</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="corpo-tabela"></tbody>
+      </table>
+    </div>
   </main>
 
   <script src="js/api.js"></script>
