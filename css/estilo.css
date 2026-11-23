@@ -1,11 +1,18 @@
 /*cores protótipo*/
 :root {
-  --preto: #000000;
-  --cinza-escuro: #7a7a7a;
-  --cinza-claro: #b5b5b5;
-  --cinza-fundo: #f2f2f2;
-  --branco: #ffffff;
-  --perigo: #b3261e;
+  --fundo: #0b1120;
+  --superficie: #111c33;
+  --superficie-clara: #16233f;
+  --borda: #22304d;
+  --campo: #0e1830;
+  --texto: #f8fafc;
+  --texto-suave: #94a3b8;
+  --azul: #2f6bff;
+  --azul-escuro: #1d4ed8;
+  --perigo: #f2595c;
+  --desabilitado: #2a3552;
+  --raio: 10px;
+  color-scheme: dark;
 }
 
 * {
@@ -15,8 +22,8 @@
 body {
   margin: 0;
   font-family: Inter, Arial, sans-serif;
-  color: var(--preto);
-  background: var(--branco);
+  color: var(--texto);
+  background: var(--fundo);
   line-height: 1.5;
 }
 
@@ -28,18 +35,23 @@ header {
   flex-wrap: wrap;
   gap: 12px;
   padding: 14px 24px;
-  background: var(--preto);
-  color: var(--branco);
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borda);
 }
 
 header a {
-  color: var(--branco);
+  color: var(--texto);
   text-decoration: none;
 }
 
 .marca {
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+/*primeira letra em azul, como no logo do protótipo*/
+.marca::first-letter {
+  color: var(--azul);
 }
 
 nav {
@@ -48,8 +60,12 @@ nav {
   font-size: 0.9rem;
 }
 
+nav a {
+  color: var(--texto-suave);
+}
+
 nav a:hover {
-  text-decoration: underline;
+  color: var(--texto);
 }
 
 main {
@@ -61,120 +77,165 @@ main {
 h1 {
   margin: 0 0 20px;
   font-size: 1.6rem;
+  font-weight: 800;
 }
 
 /*campos formulário*/
 label {
   display: block;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 input,
 textarea {
   width: 100%;
   padding: 10px 12px;
-  border: 1.5px solid var(--preto);
-  border-radius: 4px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
   font: inherit;
-  background: var(--branco);
+  color: var(--texto);
+  background: var(--campo);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--texto-suave);
+  opacity: 0.7;
 }
 
 input:focus,
 textarea:focus {
-  outline: 2px solid var(--cinza-escuro);
-  outline-offset: 1px;
+  outline: none;
+  border-color: var(--azul);
+  box-shadow: 0 0 0 3px rgba(47, 107, 255, 0.25);
 }
 
+/*campo de busca com ícone de lupa*/
 #filtro {
-  max-width: 360px;
+  max-width: 420px;
   margin-bottom: 20px;
+  padding-left: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 12px center;
 }
 
 /*botões*/
 .botao,
 button {
   display: inline-block;
-  padding: 8px 14px;
-  border: none;
-  border-radius: 4px;
-  background: var(--preto);
-  color: var(--branco);
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--raio);
+  background: var(--azul);
+  color: var(--texto);
   font: inherit;
   font-size: 0.85rem;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
 }
 
 .botao:hover,
 button:hover {
-  background: var(--cinza-escuro);
+  background: var(--azul-escuro);
 }
 
 button:disabled {
-  background: var(--cinza-claro);
+  background: var(--desabilitado);
+  color: var(--texto-suave);
   cursor: not-allowed;
 }
 
 .secundario {
-  background: var(--cinza-escuro);
+  background: var(--superficie-clara);
+  border-color: var(--borda);
 }
 
 .secundario:hover {
-  background: var(--preto);
+  background: var(--borda);
 }
 
 /*botão de excluir*/
 button.perigo {
-  background: var(--branco);
+  background: transparent;
   color: var(--perigo);
-  border: 1.5px solid var(--perigo);
+  border: 1px solid var(--perigo);
 }
 
 button.perigo:hover {
   background: var(--perigo);
-  color: var(--branco);
+  color: var(--texto);
 }
 
 /*mensagens*/
 #mensagem {
   padding: 12px 16px;
-  background: var(--cinza-fundo);
-  border-left: 4px solid var(--preto);
-  border-radius: 4px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-left: 4px solid var(--azul);
+  border-radius: var(--raio);
 }
 
-/*tabela*/
+/*tabela: cada linha vira um cartão*/
 .tabela-container {
   overflow-x: auto;
 }
 
 table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0 8px;
 }
 
 th,
 td {
-  padding: 12px;
+  padding: 12px 14px;
   text-align: left;
-  border-bottom: 1px solid var(--cinza-claro);
 }
 
 th {
-  font-size: 0.8rem;
-  border-bottom: 2px solid var(--preto);
+  padding-top: 0;
+  padding-bottom: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+td {
+  background: var(--superficie);
+  border-top: 1px solid var(--borda);
+  border-bottom: 1px solid var(--borda);
+}
+
+td:first-child {
+  border-left: 1px solid var(--borda);
+  border-radius: var(--raio) 0 0 var(--raio);
+}
+
+td:last-child {
+  border-right: 1px solid var(--borda);
+  border-radius: 0 var(--raio) var(--raio) 0;
 }
 
 td a {
-  color: var(--preto);
+  color: var(--texto);
   font-weight: 700;
 }
 
+td a:hover {
+  color: var(--azul);
+}
+
 td a.botao {
-  color: var(--branco);
-  font-weight: 400;
+  color: var(--texto);
+  font-weight: 600;
+}
+
+td a.botao:hover {
+  color: var(--texto);
 }
 
 .acoes {
@@ -195,11 +256,16 @@ td a.botao {
   grid-template-columns: 120px 1fr;
   gap: 8px 16px;
   margin: 16px 0 24px;
+  padding: 16px 20px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
 }
 
 .dados dt {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.85rem;
+  color: var(--texto-suave);
 }
 
 .dados dd {
@@ -207,26 +273,15 @@ td a.botao {
   overflow-wrap: anywhere;
 }
 
+#detalhe h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
 #detalhe .acoes {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-}
-/*celular*/
-@media (max-width: 600px) {
-  header,
-  main {
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-
-  h1 {
-    font-size: 1.3rem;
-  }
-
-  #filtro {
-    max-width: 100%;
-  }
 }
 /* formulário */
 form {
@@ -243,4 +298,87 @@ textarea {
 
 form .acoes {
   margin-top: 8px;
+}
+/*celular: o menu vira uma barra fixa embaixo, como no protótipo*/
+@media (max-width: 600px) {
+  header,
+  main {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  body {
+    padding-bottom: 64px;
+  }
+
+  h1 {
+    font-size: 1.3rem;
+  }
+
+  #filtro {
+    max-width: 100%;
+  }
+
+  nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    gap: 0;
+    background: var(--superficie);
+    border-top: 1px solid var(--borda);
+    font-size: 0.8rem;
+  }
+
+  nav a {
+    flex: 1;
+    padding: 14px 8px;
+    text-align: center;
+  }
+
+  /*tabela: cada linha vira um cartão (nada fica escondido fora da tela)*/
+  .tabela-container {
+    overflow-x: visible;
+  }
+
+  table,
+  tbody,
+  tr {
+    display: block;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tr {
+    margin-bottom: 10px;
+    padding: 12px 14px;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+  }
+
+  .tabela-container td {
+    display: block;
+    padding: 2px 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+  }
+
+  td:nth-child(3)::before {
+    content: "Latitude: ";
+    color: var(--texto-suave);
+  }
+
+  td:nth-child(4)::before {
+    content: "Longitude: ";
+    color: var(--texto-suave);
+  }
+
+  .tabela-container td:last-child {
+    padding-top: 10px;
+  }
 }
