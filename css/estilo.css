@@ -228,3 +228,19 @@ td a.botao {
     max-width: 100%;
   }
 }
+/* formulário */
+form {
+  max-width: 560px;
+}
+
+.campo {
+  margin-bottom: 16px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+form .acoes {
+  margin-top: 8px;
+}

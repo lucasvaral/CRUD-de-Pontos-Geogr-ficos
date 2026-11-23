@@ -10,8 +10,8 @@ async function requisicao(caminho, opcoes = {}) {
 
   //verifico o ok
   if (!resposta.ok) {
-    const corpo = await resposta.json().catch(() => ({}));
-    throw new Error(corpo.message || `Erro ${resposta.status}`);
+    const texto = await resposta.text().catch(() => '');
+    throw new Error(texto || `Erro ${resposta.status}`);
   }
 
   // DELETE retorna 204, não pode chamar .json()
@@ -42,4 +42,10 @@ function lerParametro(nome) {
 // mostra ou esconde um elemento
 function mostrar(elemento, visivel) {
   elemento.classList.toggle('escondido', !visivel);
+}
+
+function mostrarMensagem(texto) {
+  const elemento = document.getElementById('mensagem');
+  elemento.textContent = texto;
+  mostrar(elemento, true);
 }

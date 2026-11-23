@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Novo ponto</title>
+    <link rel="stylesheet" href="css/estilo.css" />
+  </head>
+  <body>
+    <header>
+      <a class="marca" href="index.html">GeoPoint</a>
+      <nav>
+        <a href="index.html">Pontos</a>
+        <a href="formulario.html">Novo ponto</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1 id="titulo">Novo ponto</h1>
+
+      <p id="mensagem" class="escondido"></p>
+
+      <form id="form-ponto" novalidate>
+        <div class="campo">
+          <label for="nome">Nome</label>
+          <input type="text" id="nome" placeholder="Ex.: Praça Central" />
+        </div>
+
+        <div class="campo">
+          <label for="descricao">Descrição</label>
+          <textarea id="descricao" rows="4" placeholder="Opcional"></textarea>
+        </div>
+
+        <div class="campo">
+          <label for="latitude">Latitude</label>
+          <input
+            type="text"
+            id="latitude"
+            inputmode="decimal"
+            placeholder="Entre -90 e 90"
+          />
+        </div>
+
+        <div class="campo">
+          <label for="longitude">Longitude</label>
+          <input
+            type="text"
+            id="longitude"
+            inputmode="decimal"
+            placeholder="Entre -180 e 180"
+          />
+        </div>
+
+        <div class="acoes">
+          <button id="btn-salvar" type="submit">Salvar</button>
+          <a class="botao secundario" href="index.html">Cancelar</a>
+        </div>
+      </form>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/formulario.js"></script>
+  </body>
+</html>
