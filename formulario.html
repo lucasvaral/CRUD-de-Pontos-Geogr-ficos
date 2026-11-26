@@ -1,64 +1,50 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Novo ponto</title>
-    <link rel="stylesheet" href="css/estilo.css" />
-  </head>
-  <body>
-    <header>
-      <a class="marca" href="index.html">GeoPoint</a>
-      <nav>
-        <a href="index.html">Pontos</a>
-        <a href="formulario.html">Novo ponto</a>
-      </nav>
-    </header>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ponto · GeoPoint</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar" id="navbar"></header>
 
-    <main>
+  <main class="container">
+    <p class="info escondido" id="carregando">Carregando ponto...</p>
+
+    <section class="escondido" id="secao-form">
       <h1 id="titulo">Novo ponto</h1>
 
-      <p id="mensagem" class="escondido"></p>
+      <p class="erro escondido" id="erro"></p>
 
-      <form id="form-ponto" novalidate>
-        <div class="campo">
-          <label for="nome">Nome</label>
-          <input type="text" id="nome" placeholder="Ex.: Praça Central" />
-        </div>
+      <form class="formulario" id="form-ponto" novalidate>
+        <label for="name">Nome *</label>
+        <input id="name" name="name" />
 
-        <div class="campo">
-          <label for="descricao">Descrição</label>
-          <textarea id="descricao" rows="4" placeholder="Opcional"></textarea>
-        </div>
+        <label for="description">Descrição</label>
+        <textarea id="description" name="description" rows="3"></textarea>
 
-        <div class="campo">
-          <label for="latitude">Latitude</label>
-          <input
-            type="text"
-            id="latitude"
-            inputmode="decimal"
-            placeholder="Entre -90 e 90"
-          />
-        </div>
-
-        <div class="campo">
-          <label for="longitude">Longitude</label>
-          <input
-            type="text"
-            id="longitude"
-            inputmode="decimal"
-            placeholder="Entre -180 e 180"
-          />
+        <div class="linha">
+          <div>
+            <label for="latitude">Latitude *</label>
+            <input id="latitude" name="latitude" type="text" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="longitude">Longitude *</label>
+            <input id="longitude" name="longitude" type="text" inputmode="decimal" />
+          </div>
         </div>
 
         <div class="acoes">
-          <button id="btn-salvar" type="submit">Salvar</button>
-          <a class="botao secundario" href="index.html">Cancelar</a>
+          <button type="submit" id="btn-salvar">Cadastrar</button>
+          <a href="index.html" class="botao secundario">Cancelar</a>
         </div>
       </form>
-    </main>
+    </section>
+  </main>
 
-    <script src="js/api.js"></script>
-    <script src="js/formulario.js"></script>
-  </body>
+  <script src="js/api.js"></script>
+  <script src="js/componentes.js"></script>
+  <script src="js/formulario.js"></script>
+</body>
 </html>

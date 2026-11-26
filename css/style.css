@@ -1,0 +1,200 @@
+/* ===== Cores do protótipo ===== */
+:root {
+  --fundo: #0b1120;
+  --superficie: #111c33;
+  --superficie-clara: #16233f;
+  --borda: #22304d;
+  --campo: #0e1830;
+  --texto: #f8fafc;
+  --texto-suave: #94a3b8;
+  --azul: #2f6bff;
+  --azul-escuro: #1d4ed8;
+  --perigo: #f2595c;
+  --desabilitado: #2a3552;
+  --raio: 10px;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  color: var(--texto);
+  background: var(--fundo);
+  line-height: 1.5;
+}
+
+a { color: var(--azul); }
+.escondido { display: none !important; }
+
+/* ===== Barra do topo ===== */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 24px;
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borda);
+}
+
+.logo {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.navbar nav { display: flex; gap: 20px; font-size: 0.9rem; }
+.navbar a { color: var(--texto-suave); text-decoration: none; }
+.navbar a:hover { color: var(--texto); }
+.navbar a.active { color: var(--texto); font-weight: 600; border-bottom: 2px solid var(--azul); }
+
+.container { max-width: 960px; margin: 0 auto; padding: 24px; }
+
+h1 { margin: 0 0 20px; font-size: 1.6rem; font-weight: 800; }
+
+.topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+
+/* ===== Campos ===== */
+label { display: block; margin-bottom: 6px; font-size: 0.8rem; font-weight: 600; }
+
+input, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  font: inherit;
+  color: var(--texto);
+  background: var(--campo);
+}
+input::placeholder, textarea::placeholder { color: var(--texto-suave); opacity: 0.7; }
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--azul);
+  box-shadow: 0 0 0 3px rgba(47, 107, 255, 0.25);
+}
+textarea { resize: vertical; }
+
+/* Busca com ícone de lupa */
+.busca { display: flex; gap: 8px; margin: 12px 0 20px; max-width: 520px; }
+.busca input {
+  padding-left: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 12px center;
+}
+
+/* ===== Botões ===== */
+.botao, button {
+  display: inline-block;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--raio);
+  background: var(--azul);
+  color: var(--texto);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.botao:hover, button:hover { background: var(--azul-escuro); }
+button:disabled { background: var(--desabilitado); color: var(--texto-suave); cursor: not-allowed; }
+
+.secundario { background: var(--superficie-clara); border-color: var(--borda); }
+.secundario:hover { background: var(--borda); }
+
+button.perigo { background: transparent; color: var(--perigo); border: 1px solid var(--perigo); }
+button.perigo:hover { background: var(--perigo); color: var(--texto); }
+
+/* ===== Mensagens ===== */
+.info, .erro {
+  padding: 12px 16px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-left: 4px solid var(--azul);
+  border-radius: var(--raio);
+  color: var(--texto);
+}
+.erro { border-left-color: var(--perigo); }
+
+/* ===== Tabela: cada linha vira um cartão ===== */
+table { width: 100%; border-collapse: separate; border-spacing: 0 8px; }
+th, td { padding: 12px 14px; text-align: left; }
+th { padding-top: 0; padding-bottom: 4px; font-size: 0.75rem; font-weight: 600; color: var(--texto-suave); }
+td {
+  background: var(--superficie);
+  border-top: 1px solid var(--borda);
+  border-bottom: 1px solid var(--borda);
+}
+td:first-child { border-left: 1px solid var(--borda); border-radius: var(--raio) 0 0 var(--raio); }
+td:last-child { border-right: 1px solid var(--borda); border-radius: 0 var(--raio) var(--raio) 0; }
+td a { color: var(--texto); font-weight: 700; }
+td a:hover { color: var(--azul); }
+td a.botao { font-weight: 600; }
+
+.acoes { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+/* ===== Formulário ===== */
+.formulario { display: grid; gap: 16px; max-width: 560px; }
+.linha { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* ===== Detalhe ===== */
+.detalhe dl {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 8px 16px;
+  margin: 16px 0 24px;
+  padding: 16px 20px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+}
+.detalhe dt { font-weight: 600; font-size: 0.85rem; color: var(--texto-suave); }
+.detalhe dd { margin: 0; overflow-wrap: anywhere; }
+.detalhe h1 { margin-top: 12px; }
+
+/* ===== Celular: menu fixo embaixo e tabela em cartões ===== */
+@media (max-width: 600px) {
+  .navbar, .container { padding-left: 16px; padding-right: 16px; }
+  body { padding-bottom: 64px; }
+  h1 { font-size: 1.3rem; }
+  .topo { flex-wrap: wrap; }
+  .linha { grid-template-columns: 1fr; }
+  .detalhe dl { grid-template-columns: 1fr; gap: 2px; }
+  .detalhe dd { margin-bottom: 10px; }
+
+  .navbar nav {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 10;
+    gap: 0;
+    background: var(--superficie);
+    border-top: 1px solid var(--borda);
+    font-size: 0.8rem;
+  }
+  .navbar nav a { flex: 1; padding: 14px 8px; text-align: center; border-bottom: 0; }
+  .navbar nav a.active { color: var(--azul); }
+
+  table, thead, tbody, tr { display: block; }
+  thead { display: none; }
+  tr {
+    margin-bottom: 10px;
+    padding: 12px 14px;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+  }
+  td, td:first-child, td:last-child {
+    display: block;
+    padding: 2px 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    overflow-wrap: anywhere;
+  }
+  td::before { content: attr(data-rotulo) ": "; color: var(--texto-suave); }
+  td.acoes { display: flex; padding-top: 10px; }
+  td.acoes::before { content: none; }
+}

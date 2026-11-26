@@ -1,116 +1,80 @@
-//listagem, filtro e exclusão
+// =====================================================================
+// lista.js — READ (lista) + filtro + DELETE
+// =====================================================================
 
-const campoFiltro = document.getElementById('filtro');
-const elMensagem = document.getElementById('mensagem');
+criarNavbar('lista');
+
+const formBusca = document.getElementById('form-busca');
+const campoBusca = document.getElementById('campo-busca');
+const elCarregando = document.getElementById('carregando');
+const elErro = document.getElementById('erro');
+const elVazio = document.getElementById('vazio');
 const tabela = document.getElementById('tabela');
 const corpoTabela = document.getElementById('corpo-tabela');
 
-//lista completa da API
+// "Estado" da tela: lista completa da API e texto do filtro
 let pontos = [];
+let filtro = '';
 
-function mostrarMensagem(texto) {
-  elMensagem.textContent = texto;
-  mostrar(elMensagem, true);
-}
-
-//devolve só os pontos que batem com o texto
-function filtrarPontos() {
-  const termo = campoFiltro.value.trim().toLowerCase();
-
-  return pontos.filter((p) =>
-    p.name.toLowerCase().includes(termo) ||
-    (p.description || '').toLowerCase().includes(termo)
+// A API não tem busca: o filtro é feito aqui, no front,
+// por nome ou descrição, sem diferenciar maiúsculas de minúsculas.
+function pontosFiltrados() {
+  const termo = filtro.trim().toLowerCase();
+  if (!termo) return pontos;
+  return pontos.filter(
+    (p) =>
+      p.name.toLowerCase().includes(termo) ||
+      (p.description || '').toLowerCase().includes(termo)
   );
 }
 
-function criarCelula(texto) {
-  const td = document.createElement('td');
-  td.textContent = texto;
-  return td;
-}
-
-function criarLinhaPonto(ponto) {
-  const tr = document.createElement('tr');
-
-  //nome é um link para a tela de detalhe
-  const tdNome = document.createElement('td');
-  const link = document.createElement('a');
-  link.href = `ponto.html?id=${ponto.id}`;
-  link.textContent = ponto.name;
-  tdNome.appendChild(link);
-
-  const tdAcoes = document.createElement('td');
-  tdAcoes.className = 'acoes';
-
-  const btnVer = document.createElement('a');
-  btnVer.href = `ponto.html?id=${ponto.id}`;
-  btnVer.className = 'botao secundario';
-  btnVer.textContent = 'Ver';
-
-  const btnEditar = document.createElement('a');
-  btnEditar.href = `formulario.html?id=${ponto.id}`;
-  btnEditar.className = 'botao secundario';
-  btnEditar.textContent = 'Editar';
-
-  const btnExcluir = document.createElement('button');
-  btnExcluir.className = 'perigo';
-  btnExcluir.textContent = 'Excluir';
-  btnExcluir.addEventListener('click', () => excluir(ponto.id, ponto.name));
-
-  tdAcoes.append(btnVer, btnEditar, btnExcluir);
-
-  tr.append(
-    tdNome,
-    criarCelula(ponto.description || '—'),
-    criarCelula(ponto.latitude),
-    criarCelula(ponto.longitude),
-    tdAcoes
-  );
-
-  return tr;
-}
-
-//desenha de acordo com o filtro
+// Desenha a tabela a partir da lista filtrada
 function render() {
-  const lista = filtrarPontos();
+  const lista = pontosFiltrados();
+  corpoTabela.replaceChildren(...lista.map((p) => criarLinhaPonto(p, handleExcluir)));
 
-  corpoTabela.replaceChildren(...lista.map(criarLinhaPonto));
-
-  if (lista.length === 0) {
-    mostrar(tabela, false);
-    mostrarMensagem('Nenhum ponto encontrado');
-  } else {
-    mostrar(elMensagem, false);
-    mostrar(tabela, true);
-  }
+  mostrar(tabela, lista.length > 0);
+  mostrar(elVazio, lista.length === 0);
 }
 
+// Busca os dados na API
 async function carregar() {
-  mostrar(tabela, false);
-  mostrarMensagem('Carregando...');
-
   try {
+    mostrar(elCarregando, true);
+    mostrarMensagem(elErro, '');
+    mostrar(elVazio, false);
+    mostrar(tabela, false);
+
     pontos = await listarPontos();
     render();
-  } catch (erro) {
-    mostrarMensagem(`Não foi possível carregar os pontos. A API está rodando? (${erro.message})`);
+  } catch (e) {
+    mostrarMensagem(elErro, `Não foi possível carregar os pontos. A API está rodando? (${e.message})`);
+  } finally {
+    mostrar(elCarregando, false);
   }
 }
 
-async function excluir(id, nome) {
-  if (!confirm(`Excluir "${nome}"?`)) return;
-
+// DELETE com confirmação; atualiza a lista sem recarregar a página
+async function handleExcluir(ponto) {
+  if (!confirm(`Excluir "${ponto.name}"?`)) return;
   try {
-    await excluirPonto(id);
-    // tiro o que já tenho sem buscar tudo de novo
-    pontos = pontos.filter((p) => p.id !== id);
+    await excluirPonto(ponto.id);
+    pontos = pontos.filter((p) => p.id !== ponto.id);
     render();
-  } catch (erro) {
-    alert(`Erro ao excluir: ${erro.message}`);
+  } catch (e) {
+    alert(`Erro ao excluir: ${e.message}`);
   }
 }
 
-//filtra cada letra digitada
-campoFiltro.addEventListener('input', render);
+// Filtro: ao enviar o formulário e também enquanto digita
+formBusca.addEventListener('submit', (e) => {
+  e.preventDefault();
+  filtro = campoBusca.value;
+  render();
+});
+campoBusca.addEventListener('input', () => {
+  filtro = campoBusca.value;
+  render();
+});
 
 carregar();

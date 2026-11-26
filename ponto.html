@@ -1,48 +1,40 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Detalhe do ponto</title>
-  <link rel="stylesheet" href="css/estilo.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detalhe do ponto · GeoPoint</title>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <header>
-    <a class="marca" href="index.html">GeoPoint</a>
-    <nav>
-      <a href="index.html">Pontos</a>
-      <a href="formulario.html">Novo ponto</a>
-    </nav>
-  </header>
+  <header class="navbar" id="navbar"></header>
 
-  <main>
-    <h1>Detalhe do ponto</h1>
+  <main class="container">
+    <p class="info" id="carregando">Carregando...</p>
 
-    <p id="mensagem" class="escondido"></p>
+    <section class="escondido" id="secao-erro">
+      <p class="erro" id="erro"></p>
+      <a href="index.html">← Voltar para a lista</a>
+    </section>
 
-    <section id="detalhe" class="escondido">
-      <h2 id="nome"></h2>
-
-      <dl class="dados">
-        <dt>Descrição</dt>
-        <dd id="descricao"></dd>
-        <dt>Latitude</dt>
-        <dd id="latitude"></dd>
-        <dt>Longitude</dt>
-        <dd id="longitude"></dd>
-        <dt>ID</dt>
-        <dd id="id-ponto"></dd>
+    <section class="detalhe escondido" id="secao-detalhe">
+      <a href="index.html">← Voltar</a>
+      <h1 id="nome"></h1>
+      <dl>
+        <dt>Descrição</dt><dd id="descricao"></dd>
+        <dt>Latitude</dt><dd id="latitude"></dd>
+        <dt>Longitude</dt><dd id="longitude"></dd>
+        <dt>ID</dt><dd id="codigo"></dd>
       </dl>
-
       <div class="acoes">
-        <a id="btn-editar" class="botao" href="formulario.html">Editar</a>
-        <button id="btn-excluir" class="perigo" type="button">Excluir</button>
-        <a class="botao secundario" href="index.html">Voltar</a>
+        <a href="#" class="botao" id="btn-editar">Editar</a>
+        <button class="perigo" id="btn-excluir">Excluir</button>
       </div>
     </section>
   </main>
 
   <script src="js/api.js"></script>
+  <script src="js/componentes.js"></script>
   <script src="js/detalhe.js"></script>
 </body>
 </html>

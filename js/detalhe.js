@@ -1,66 +1,59 @@
-//mostra um ponto e exclui
+// =====================================================================
+// detalhe.js — READ (um ponto) + DELETE
+// URL esperada: ponto.html?id=...
+// =====================================================================
 
-const elMensagem = document.getElementById('mensagem');
-const elDetalhe = document.getElementById('detalhe');
-const elNome = document.getElementById('nome');
-const elDescricao = document.getElementById('descricao');
-const elLatitude = document.getElementById('latitude');
-const elLongitude = document.getElementById('longitude');
-const elId = document.getElementById('id-ponto');
-const btnEditar = document.getElementById('btn-editar');
-const btnExcluir = document.getElementById('btn-excluir');
+criarNavbar('');
 
-//id URL: ponto.html?id=...
 const id = lerParametro('id');
 
-function mostrarMensagem(texto) {
-  elMensagem.textContent = texto;
-  mostrar(elMensagem, true);
+const elCarregando = document.getElementById('carregando');
+const secaoErro = document.getElementById('secao-erro');
+const elErro = document.getElementById('erro');
+const secaoDetalhe = document.getElementById('secao-detalhe');
+
+let ponto = null;
+
+function mostrarErro(mensagem) {
+  mostrarMensagem(elErro, mensagem);
+  mostrar(secaoErro, true);
 }
 
-function preencher(ponto) {
-  elNome.textContent = ponto.name;
-  elDescricao.textContent = ponto.description || '—';
-  elLatitude.textContent = ponto.latitude;
-  elLongitude.textContent = ponto.longitude;
-  elId.textContent = ponto.id;
-  btnEditar.href = `formulario.html?id=${ponto.id}`;
-
-  mostrar(elMensagem, false);
-  mostrar(elDetalhe, true);
+function preencherTela() {
+  document.title = `${ponto.name} · GeoPoint`;
+  document.getElementById('nome').textContent = ponto.name;
+  document.getElementById('descricao').textContent = ponto.description || '—';
+  document.getElementById('latitude').textContent = ponto.latitude;
+  document.getElementById('longitude').textContent = ponto.longitude;
+  document.getElementById('codigo').textContent = ponto.id;
+  document.getElementById('btn-editar').href = `formulario.html?id=${ponto.id}`;
+  mostrar(secaoDetalhe, true);
 }
 
 async function carregar() {
   if (!id) {
-    mostrarMensagem('Nenhum ponto foi informado.');
+    mostrar(elCarregando, false);
+    mostrarErro('Nenhum ponto informado na URL.');
     return;
   }
-
-  mostrarMensagem('Carregando...');
-
   try {
-    const ponto = await buscarPonto(id);
-    preencher(ponto);
-  } catch (erro) {
-    mostrarMensagem(`Não foi possível carregar o ponto. (${erro.message})`);
+    ponto = await buscarPonto(id);
+    preencherTela();
+  } catch (e) {
+    mostrarErro(e.message);
+  } finally {
+    mostrar(elCarregando, false);
   }
 }
 
-async function excluir() {
-  if (!confirm(`Excluir "${elNome.textContent}"?`)) return;
-
-  //desabilita para não clicar duas vezes
-  btnExcluir.disabled = true;
-
+document.getElementById('btn-excluir').addEventListener('click', async () => {
+  if (!confirm(`Excluir "${ponto.name}"?`)) return;
   try {
     await excluirPonto(id);
     window.location.href = 'index.html';
-  } catch (erro) {
-    btnExcluir.disabled = false;
-    alert(`Erro ao excluir: ${erro.message}`);
+  } catch (e) {
+    alert(`Erro ao excluir: ${e.message}`);
   }
-}
-
-btnExcluir.addEventListener('click', excluir);
+});
 
 carregar();

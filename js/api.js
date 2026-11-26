@@ -1,5 +1,7 @@
-//todas as chamadas para a GeoPoint API
-
+// =====================================================================
+// api.js — toda conversa com o backend fica concentrada aqui.
+// As páginas só chamam estas funções, sem saber detalhes de fetch/URL.
+// =====================================================================
 const API_URL = 'http://localhost:8080';
 
 async function requisicao(caminho, opcoes = {}) {
@@ -8,13 +10,14 @@ async function requisicao(caminho, opcoes = {}) {
     ...opcoes
   });
 
-  //verifico o ok
+  // fetch NÃO lança erro em 404/400/500 -> precisamos verificar resposta.ok
+  // A API GeoPoint devolve o erro como TEXTO simples (não JSON).
   if (!resposta.ok) {
     const texto = await resposta.text().catch(() => '');
     throw new Error(texto || `Erro ${resposta.status}`);
   }
 
-  // DELETE retorna 204, não pode chamar .json()
+  // DELETE devolve 204 (sem corpo)
   if (resposta.status === 204) return null;
   return resposta.json();
 }
@@ -32,20 +35,14 @@ const atualizarPonto = (id, ponto) =>
 const excluirPonto = (id) =>
   requisicao(`/api/points/${id}`, { method: 'DELETE' });
 
-// ---------- funções de apoio para as páginas ----------
+// ---------- Utilitários usados pelas páginas ----------
 
-// lê o id da URL
+// Lê um parâmetro da URL. Ex.: ponto.html?id=abc -> lerParametro('id') === 'abc'
 function lerParametro(nome) {
   return new URLSearchParams(window.location.search).get(nome);
 }
 
-// mostra ou esconde um elemento
+// Mostra ou esconde um elemento (substitui a renderização condicional do JSX)
 function mostrar(elemento, visivel) {
   elemento.classList.toggle('escondido', !visivel);
-}
-
-function mostrarMensagem(texto) {
-  const elemento = document.getElementById('mensagem');
-  elemento.textContent = texto;
-  mostrar(elemento, true);
 }

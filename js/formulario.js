@@ -1,124 +1,105 @@
-const form = document.getElementById("form-ponto");
-const elTitulo = document.getElementById("titulo");
-const elMensagem = document.getElementById("mensagem");
-const campoNome = document.getElementById("nome");
-const campoDescricao = document.getElementById("descricao");
-const campoLatitude = document.getElementById("latitude");
-const campoLongitude = document.getElementById("longitude");
-const btnSalvar = document.getElementById("btn-salvar");
-const id = lerParametro("id");
+// =====================================================================
+// formulario.js — CREATE e UPDATE na MESMA página.
+//   formulario.html        -> modo criação (POST)
+//   formulario.html?id=... -> modo edição  (PUT)
+// =====================================================================
+
+const id = lerParametro('id');
 const editando = Boolean(id);
 
-function preencher(ponto) {
-  campoNome.value = ponto.name;
-  campoDescricao.value = ponto.description || "";
-  campoLatitude.value = ponto.latitude;
-  campoLongitude.value = ponto.longitude;
-}
-function textoParaNumero(texto) {
-  const limpo = texto.trim().replace(",", ".");
-  return limpo === "" ? NaN : Number(limpo);
+criarNavbar(editando ? '' : 'novo');
+
+const form = document.getElementById('form-ponto');
+const titulo = document.getElementById('titulo');
+const elErro = document.getElementById('erro');
+const elCarregando = document.getElementById('carregando');
+const secaoForm = document.getElementById('secao-form');
+const btnSalvar = document.getElementById('btn-salvar');
+const textoBotao = editando ? 'Salvar alterações' : 'Cadastrar';
+
+// Preenche os campos usando o atributo "name" de cada input
+function preencherFormulario(ponto) {
+  for (const campo of ['name', 'description', 'latitude', 'longitude']) {
+    form.elements[campo].value = ponto[campo] ?? '';
+  }
 }
 
+// Converte texto em número. Aceita vírgula ("-28,26"); vazio ou inválido vira NaN.
+function textoParaNumero(texto) {
+  const limpo = String(texto).trim().replace(',', '.');
+  return limpo === '' ? NaN : Number(limpo);
+}
+
+// Lê os campos do formulário e devolve o objeto pronto para a API
 function lerFormulario() {
+  const dados = Object.fromEntries(new FormData(form));
   return {
-    name: campoNome.value.trim(),
-    description: campoDescricao.value.trim(),
-    latitude: textoParaNumero(campoLatitude.value),
-    longitude: textoParaNumero(campoLongitude.value),
+    name: dados.name.trim(),
+    description: dados.description.trim(),
+    latitude: textoParaNumero(dados.latitude),
+    longitude: textoParaNumero(dados.longitude)
   };
 }
+
+// Devolve a mensagem do primeiro problema encontrado, ou '' se estiver tudo certo
 function validar(ponto) {
-  if (ponto.name === "") {
-    return { campo: campoNome, texto: "O nome é obrigatório." };
-  }
-  if (ponto.name.length > 100) {
-    return {
-      campo: campoNome,
-      texto: "O nome deve ter no máximo 100 caracteres.",
-    };
-  }
-  if (ponto.description.length > 255) {
-    return {
-      campo: campoDescricao,
-      texto: "A descrição deve ter no máximo 255 caracteres.",
-    };
-  }
-  if (!Number.isFinite(ponto.latitude)) {
-    return {
-      campo: campoLatitude,
-      texto: "Informe a latitude como número (ex.: -28.2825).",
-    };
-  }
-  if (ponto.latitude < -90 || ponto.latitude > 90) {
-    return {
-      campo: campoLatitude,
-      texto: "A latitude deve estar entre -90 e 90.",
-    };
-  }
-  if (!Number.isFinite(ponto.longitude)) {
-    return {
-      campo: campoLongitude,
-      texto: "Informe a longitude como número (ex.: -52.7869).",
-    };
-  }
-  if (ponto.longitude < -180 || ponto.longitude > 180) {
-    return {
-      campo: campoLongitude,
-      texto: "A longitude deve estar entre -180 e 180.",
-    };
-  }
-  return null;
+  if (!ponto.name) return 'Informe o nome do ponto.';
+  if (ponto.name.length > 100) return 'O nome pode ter no máximo 100 caracteres.';
+  if (ponto.description.length > 255) return 'A descrição pode ter no máximo 255 caracteres.';
+  if (!Number.isFinite(ponto.latitude)) return 'Informe uma latitude válida (número).';
+  if (ponto.latitude < -90 || ponto.latitude > 90) return 'A latitude deve estar entre -90 e 90.';
+  if (!Number.isFinite(ponto.longitude)) return 'Informe uma longitude válida (número).';
+  if (ponto.longitude < -180 || ponto.longitude > 180) return 'A longitude deve estar entre -180 e 180.';
+  return '';
 }
-async function salvar(evento) {
-  evento.preventDefault();
 
-  if (btnSalvar.disabled) return;
+async function iniciar() {
+  btnSalvar.textContent = textoBotao;
 
-  const ponto = lerFormulario();
-  const erro = validar(ponto);
-
-  if (erro) {
-    mostrarMensagem(erro.texto);
-    erro.campo.focus();
+  if (!editando) {
+    mostrar(secaoForm, true);
     return;
   }
 
-  mostrar(elMensagem, false);
-  btnSalvar.disabled = true;
-  btnSalvar.textContent = "Salvando...";
+  titulo.textContent = 'Editar ponto';
+  document.title = 'Editar ponto · GeoPoint';
+  mostrar(elCarregando, true);
+  try {
+    preencherFormulario(await buscarPonto(id));
+  } catch (e) {
+    mostrarMensagem(elErro, e.message);
+  } finally {
+    mostrar(elCarregando, false);
+    mostrar(secaoForm, true);
+  }
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (btnSalvar.disabled) return; // já está enviando
+  mostrarMensagem(elErro, '');
+
+  const dados = lerFormulario();
+  const problema = validar(dados);
+  if (problema) {
+    mostrarMensagem(elErro, problema);
+    return;
+  }
 
   try {
+    btnSalvar.disabled = true;
+    btnSalvar.textContent = 'Salvando...';
     if (editando) {
-      await atualizarPonto(id, ponto);
+      await atualizarPonto(id, dados);   // PUT
     } else {
-      await criarPonto(ponto);
+      await criarPonto(dados);           // POST
     }
-    window.location.href = "index.html";
-  } catch (erroApi) {
+    window.location.href = 'index.html';
+  } catch (e) {
+    mostrarMensagem(elErro, e.message);
     btnSalvar.disabled = false;
-    btnSalvar.textContent = "Salvar";
-    mostrarMensagem(`Não foi possível salvar o ponto. (${erroApi.message})`);
+    btnSalvar.textContent = textoBotao;
   }
-}
-async function carregar() {
-  elTitulo.textContent = "Editar ponto";
-  document.title = "Editar ponto";
-  mostrar(form, false);
-  mostrarMensagem("Carregando...");
+});
 
-  try {
-    const ponto = await buscarPonto(id);
-    preencher(ponto);
-    mostrar(elMensagem, false);
-    mostrar(form, true);
-  } catch (erro) {
-    mostrarMensagem(`Não foi possível carregar o ponto. (${erro.message})`);
-  }
-}
-
-form.addEventListener("submit", salvar);
-
-if (editando) {
-  carregar();
-}
+iniciar();
