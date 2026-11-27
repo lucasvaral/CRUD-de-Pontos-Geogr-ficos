@@ -1,7 +1,3 @@
-// =====================================================================
-// lista.js — READ (lista) + filtro + DELETE
-// =====================================================================
-
 criarNavbar('lista');
 
 const formBusca = document.getElementById('form-busca');
@@ -12,12 +8,11 @@ const elVazio = document.getElementById('vazio');
 const tabela = document.getElementById('tabela');
 const corpoTabela = document.getElementById('corpo-tabela');
 
-// "Estado" da tela: lista completa da API e texto do filtro
+
 let pontos = [];
 let filtro = '';
 
-// A API não tem busca: o filtro é feito aqui, no front,
-// por nome ou descrição, sem diferenciar maiúsculas de minúsculas.
+
 function pontosFiltrados() {
   const termo = filtro.trim().toLowerCase();
   if (!termo) return pontos;
@@ -28,7 +23,7 @@ function pontosFiltrados() {
   );
 }
 
-// Desenha a tabela a partir da lista filtrada
+
 function render() {
   const lista = pontosFiltrados();
   corpoTabela.replaceChildren(...lista.map((p) => criarLinhaPonto(p, handleExcluir)));
@@ -37,7 +32,7 @@ function render() {
   mostrar(elVazio, lista.length === 0);
 }
 
-// Busca os dados na API
+
 async function carregar() {
   try {
     mostrar(elCarregando, true);
@@ -54,7 +49,7 @@ async function carregar() {
   }
 }
 
-// DELETE com confirmação; atualiza a lista sem recarregar a página
+
 async function handleExcluir(ponto) {
   if (!confirm(`Excluir "${ponto.name}"?`)) return;
   try {
@@ -66,7 +61,7 @@ async function handleExcluir(ponto) {
   }
 }
 
-// Filtro: ao enviar o formulário e também enquanto digita
+
 formBusca.addEventListener('submit', (e) => {
   e.preventDefault();
   filtro = campoBusca.value;

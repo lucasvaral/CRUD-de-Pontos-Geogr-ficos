@@ -1,9 +1,3 @@
-// =====================================================================
-// formulario.js — CREATE e UPDATE na MESMA página.
-//   formulario.html        -> modo criação (POST)
-//   formulario.html?id=... -> modo edição  (PUT)
-// =====================================================================
-
 const id = lerParametro('id');
 const editando = Boolean(id);
 
@@ -17,20 +11,17 @@ const secaoForm = document.getElementById('secao-form');
 const btnSalvar = document.getElementById('btn-salvar');
 const textoBotao = editando ? 'Salvar alterações' : 'Cadastrar';
 
-// Preenche os campos usando o atributo "name" de cada input
 function preencherFormulario(ponto) {
   for (const campo of ['name', 'description', 'latitude', 'longitude']) {
     form.elements[campo].value = ponto[campo] ?? '';
   }
 }
 
-// Converte texto em número. Aceita vírgula ("-28,26"); vazio ou inválido vira NaN.
 function textoParaNumero(texto) {
   const limpo = String(texto).trim().replace(',', '.');
   return limpo === '' ? NaN : Number(limpo);
 }
 
-// Lê os campos do formulário e devolve o objeto pronto para a API
 function lerFormulario() {
   const dados = Object.fromEntries(new FormData(form));
   return {
@@ -41,7 +32,6 @@ function lerFormulario() {
   };
 }
 
-// Devolve a mensagem do primeiro problema encontrado, ou '' se estiver tudo certo
 function validar(ponto) {
   if (!ponto.name) return 'Informe o nome do ponto.';
   if (ponto.name.length > 100) return 'O nome pode ter no máximo 100 caracteres.';
@@ -76,7 +66,7 @@ async function iniciar() {
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
-  if (btnSalvar.disabled) return; // já está enviando
+  if (btnSalvar.disabled) return;
   mostrarMensagem(elErro, '');
 
   const dados = lerFormulario();
@@ -90,9 +80,9 @@ form.addEventListener('submit', async (e) => {
     btnSalvar.disabled = true;
     btnSalvar.textContent = 'Salvando...';
     if (editando) {
-      await atualizarPonto(id, dados);   // PUT
+      await atualizarPonto(id, dados);   
     } else {
-      await criarPonto(dados);           // POST
+      await criarPonto(dados);           
     }
     window.location.href = 'index.html';
   } catch (e) {

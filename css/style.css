@@ -1,4 +1,4 @@
-/* ===== Cores do protótipo ===== */
+
 :root {
   --fundo: #0b1120;
   --superficie: #111c33;
@@ -28,7 +28,6 @@ body {
 a { color: var(--azul); }
 .escondido { display: none !important; }
 
-/* ===== Barra do topo ===== */
 .navbar {
   display: flex;
   align-items: center;
@@ -56,7 +55,6 @@ h1 { margin: 0 0 20px; font-size: 1.6rem; font-weight: 800; }
 
 .topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 
-/* ===== Campos ===== */
 label { display: block; margin-bottom: 6px; font-size: 0.8rem; font-weight: 600; }
 
 input, textarea {
@@ -76,7 +74,6 @@ input:focus, textarea:focus {
 }
 textarea { resize: vertical; }
 
-/* Busca com ícone de lupa */
 .busca { display: flex; gap: 8px; margin: 12px 0 20px; max-width: 520px; }
 .busca input {
   padding-left: 40px;
@@ -85,7 +82,6 @@ textarea { resize: vertical; }
   background-position: 12px center;
 }
 
-/* ===== Botões ===== */
 .botao, button {
   display: inline-block;
   padding: 9px 16px;
@@ -108,7 +104,6 @@ button:disabled { background: var(--desabilitado); color: var(--texto-suave); cu
 button.perigo { background: transparent; color: var(--perigo); border: 1px solid var(--perigo); }
 button.perigo:hover { background: var(--perigo); color: var(--texto); }
 
-/* ===== Mensagens ===== */
 .info, .erro {
   padding: 12px 16px;
   background: var(--superficie);
@@ -119,7 +114,6 @@ button.perigo:hover { background: var(--perigo); color: var(--texto); }
 }
 .erro { border-left-color: var(--perigo); }
 
-/* ===== Tabela: cada linha vira um cartão ===== */
 table { width: 100%; border-collapse: separate; border-spacing: 0 8px; }
 th, td { padding: 12px 14px; text-align: left; }
 th { padding-top: 0; padding-bottom: 4px; font-size: 0.75rem; font-weight: 600; color: var(--texto-suave); }
@@ -136,11 +130,9 @@ td a.botao { font-weight: 600; }
 
 .acoes { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
-/* ===== Formulário ===== */
 .formulario { display: grid; gap: 16px; max-width: 560px; }
 .linha { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
-/* ===== Detalhe ===== */
 .detalhe dl {
   display: grid;
   grid-template-columns: 120px 1fr;
@@ -155,7 +147,6 @@ td a.botao { font-weight: 600; }
 .detalhe dd { margin: 0; overflow-wrap: anywhere; }
 .detalhe h1 { margin-top: 12px; }
 
-/* ===== Celular: menu fixo embaixo e tabela em cartões ===== */
 @media (max-width: 600px) {
   .navbar, .container { padding-left: 16px; padding-right: 16px; }
   body { padding-bottom: 64px; }
