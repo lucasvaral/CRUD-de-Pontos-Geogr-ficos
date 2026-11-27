@@ -4,8 +4,8 @@ CRUD em Frontend que consome a GeoPoint API.
 
 ## Nomes
 
-- Lucas Varal de Oliveira
-- Nycolas Campos Jungbeck
+- Lucas Varal de Oliveira 1136676
+- Nycolas Campos Jungbeck 1139527
 
 Disciplina: Frontend
 
