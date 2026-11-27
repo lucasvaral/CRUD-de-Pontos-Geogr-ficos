@@ -15,7 +15,7 @@ HTML, CSS e JavaScript puro e fetch para falar com a API.
 
 ## API
 
-URL base: https://geopoint-6x4u.onrender.com
+URL base: [https://geopoint-6x4u.onrender.com](http://127.0.0.1:5500/CRUD-de-Pontos-Geogr-ficos-main/index.html)
 
 Recurso: `/api/points`
 
